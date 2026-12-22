@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <OutputPath>$(SolutionDir)Output\</OutputPath>
+  </PropertyGroup>
+
+  <Import Project="Local.props" Condition="Exists('Local.props')" />
+
+  <PropertyGroup>
+  		<ManagedPath Condition="'$(ManagedPath)' == ''">$(GamePath)/StellarDrive_Data/Managed</ManagedPath>
+  		<LoaderPath Condition="'$(LoaderPath)' == ''">$(GamePath)/MelonLoader/net35</LoaderPath>
+  </PropertyGroup>
+	
+  <ItemGroup>
+        <Reference Include="MelonLoader">
+            <HintPath>$(LoaderPath)/MelonLoader.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="0Harmony">
+            <HintPath>$(LoaderPath)/0Harmony.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine">
+            <HintPath>$(ManagedPath)/UnityEngine.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.CoreModule">
+            <HintPath>$(ManagedPath)/UnityEngine.CoreModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityEngine.UI">
+            <HintPath>$(ManagedPath)/UnityEngine.UI.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Unity.InputSystem">
+            <HintPath>$(ManagedPath)/Unity.InputSystem.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Unity.TextMeshPro">
+            <HintPath>$(ManagedPath)/Unity.TextMeshPro.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UI">
+            <HintPath>$(ManagedPath)/UI.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UI.Interface">
+            <HintPath>$(ManagedPath)/UI.Interface.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+  </ItemGroup>
+	
+  <Target Name="ValidateReferences" BeforeTargets="ResolveAssemblyReferences">
+		<Error Condition="!Exists('$(LoaderPath)/MelonLoader.dll')" Text="Set GamePath or LoaderPath to your MelonLoader installation." />
+		<Error Condition="!Exists('$(ManagedPath)/UnityEngine.CoreModule.dll')" Text="Set GamePath or ManagedPath to the game's managed assemblies." />
+  </Target>
+</Project>

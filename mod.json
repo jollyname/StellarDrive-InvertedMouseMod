@@ -1,0 +1,16 @@
+{
+  "id": "inverted-mouse-mod",
+  "name": "Inverted Mouse Mod",
+  "author": "jollyname",
+  "version": "1.1.0",
+  "description": "Adds an option to invert mouse in both X and Y axes\n\n--- lang:en\nAdds an option to invert mouse in both X and Y axes\n\n--- lang:fr\nAjoute une option pour inverser la souris sur les axes X et Y\n\nOnly you need this mod. It works whether or not the others have it.",
+  "thumbnail": "media/thumbnail.png",
+  "images": [],
+  "needs": [],
+  "ai": "ai-free",
+  "development": "inactive",
+  "tags": [
+    "gameplay",
+    "tweaks"
+  ]
+}
